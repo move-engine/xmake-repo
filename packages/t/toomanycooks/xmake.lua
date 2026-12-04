@@ -7,6 +7,7 @@ package("toomanycooks")
     add_urls("https://github.com/move-engine/TooManyCooks.git")
     add_versions("1.7.0", "a0e17c9cbda0d369788617230e5e027f5097758e")
     add_versions("1.7.0-move.1", "c9965d9b84ab61e9ffacb6eced34386700164d04")
+    add_versions("1.7.0-move.2", "bf86816af66c87bcdd2ca509b9ec4baa5b16db66")
 
     add_configs("hwloc", {
         description = "Enable TooManyCooks hwloc integration",
@@ -91,7 +92,7 @@ package("toomanycooks")
             static void test() { (void)sizeof(tmc::task<int>); }
         ]]}, {configs = {languages = "c++20"}}))
 
-        if package:version_str() == "1.7.0-move.1" then
+        if package:version_str():find("-move.", 1, true) then
             assert(package:check_cxxsnippets({notification = [[
                 #ifdef TMC_STANDALONE_COMPILATION
                 #define TMC_IMPL
